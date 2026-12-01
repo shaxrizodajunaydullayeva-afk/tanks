@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0b">
+  <title>ZIRHLI — Ochiq olam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game">
+    <div id="scene" aria-label="3D tankli o‘yin manzarasi"></div>
+    <div class="scene-vignette"></div>
+    <div class="grain"></div>
+
+    <section id="main-menu" class="main-menu">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Bosh sahifa"><span class="brand-mark">Z<span>H</span></span><span class="brand-word">ZIRHLI<span>QALQON</span></span></a>
+        <div class="topbar-right">
+          <div class="weather"><span class="weather-icon">☀</span><span><b>18°</b><small>OCHIQ OSMON</small></span></div>
+          <button class="profile-chip" data-screen="profile"><span class="avatar">Z</span><span><b>ZIRHLI JANGCHI</b><small>4-DARAJA</small></span><span class="online-dot"></span></button>
+        </div>
+      </header>
+
+      <div class="menu-content">
+        <nav class="menu-nav" aria-label="Asosiy menyu">
+          <span class="eyebrow"><i></i> SARGUZASHT BOSHLANADI</span>
+          <button class="nav-item active" data-action="play"><span class="nav-icon">↗</span><span>JANGGA KIRISH</span><span class="nav-arrow">→</span></button>
+          <button class="nav-item" data-action="open-world"><span class="nav-icon">◈</span><span>OCHIQ OLAM</span><span class="nav-arrow">→</span></button>
+          <button class="nav-item" data-screen="garage"><span class="nav-icon">⌑</span><span>TANKLAR OMBORI</span><span class="nav-arrow">→</span></button>
+          <button class="nav-item" data-screen="collection"><span class="nav-icon">▤</span><span>TANKLAR TO‘PLAMI</span><span class="nav-arrow">→</span></button>
+          <button class="nav-item" data-screen="races"><span class="nav-icon">⌁</span><span>POYGALAR</span><span class="nav-arrow">→</span></button>
+          <button class="nav-item" data-screen="missions"><span class="nav-icon">◎</span><span>TOPSHIRIQLAR</span><span class="nav-arrow">→</span></button>
+          <button class="nav-item" data-screen="map"><span class="nav-icon">⌖</span><span>OLAM XARITASI</span><span class="nav-arrow">→</span></button>
+          <button class="nav-item" data-screen="settings"><span class="nav-icon">⚙</span><span>SOZLAMALAR</span><span class="nav-arrow">→</span></button>
+        </nav>
+        <div class="hero-copy">
+          <span class="hero-kicker"><span class="gold-line"></span> MAYDON SIZNIKI</span>
+          <h1>ZIRHLI<br><span>JANGGA</span><br>TAYYOR<span class="title-dot">.</span></h1>
+          <p>Kuchli tank. Keng olam. Sizning jang maydoningiz.</p>
+          <button id="hero-drive" class="primary-button"><span class="play-icon">▶</span> TANKNI BOSHQARISH <span class="button-arrow">↗</span></button>
+        </div>
+      </div>
+      <footer class="menu-footer">
+        <div class="location"><span class="location-icon">⌖</span><span><b>ASPEN VODIYSI</b><small>G‘ARBIY SOHIL · 09:41</small></span></div>
+        <div class="world-status"><span class="pulse"></span> OCHIQ OLAM <i></i> ERKIN SAYR</div>
+        <div class="version">ZIRHLI <span>1.0.4</span></div>
+      </footer>
+    </section>
+
+    <section id="drive-hud" class="drive-hud hidden" aria-live="polite">
+      <header class="hud-top">
+        <button id="back-menu" class="back-button"><span>←</span> MENYU</button>
+        <div class="drive-location"><span class="pulse"></span><span id="district-name">ASPEN VODIYSI</span><small>ERKIN SAYR</small></div>
+        <div class="hud-top-right"><span class="hud-time">☀ <b>09:41</b></span><button id="pause-button" class="pause-button" aria-label="To‘xtatish">Ⅱ</button></div>
+      </header>
+      <div class="hud-right">
+        <div class="minimap-wrap"><canvas id="minimap" width="180" height="180"></canvas><span class="map-north">N</span><span class="map-label">ASPEN VODIYSI</span></div>
+        <div id="objective-card" class="objective-card"><small>JANG MAYDONI</small><b>Nishonga oling va o‘q uzing.</b><span>Sichqoncha bilan mo‘ljal oling · Daraxtlarni yiqiting</span></div>
+        <div class="tree-counter"><span aria-hidden="true">♣</span><b id="trees-down">0</b><small>YIQILGAN DARAXT</small></div>
+      </div>
+      <div class="hud-bottom">
+        <div class="car-status"><span class="status-car">▰</span><span><b id="car-name">BO‘RON TANKI</b><small><i class="engine-dot"></i> JANGGA TAYYOR <i class="status-divider"></i> <span id="gear-label">D</span></small></span></div>
+        <div id="mission-status" class="mission-status hidden"></div>
+        <div class="speedometer"><div class="speed-number"><b id="speed">000</b><span>KM/H</span></div><div class="rpm-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <button id="reset-car" class="reset-button" title="Tankni boshlang‘ich joyga qaytarish (R)">↻ <span>QAYTARISH</span></button>
+      </div>
+        <div class="touch-controls" aria-label="Tank boshqaruv tugmalari">
+          <button data-drive-key="KeyW" aria-label="Oldinga yurish">▲</button>
+          <button data-drive-key="KeyA" aria-label="Chapga burilish">◀</button>
+          <button data-drive-key="KeyS" aria-label="Orqaga yurish">▼</button>
+          <button data-drive-key="KeyD" aria-label="O‘ngga burilish">▶</button>
+        </div>
+        <button id="fire-button" class="touch-brake" type="button" aria-label="Tankdan o‘q uzish">◉ O‘Q UZISH</button>
+        <div id="aim-reticle" class="aim-reticle" aria-hidden="true"></div>
+        <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> HARAKAT <span>·</span> SICHQONCHA MO‘LJALI <span>·</span> <kbd>SPACE</kbd> O‘Q UZISH <span>·</span> <kbd>R</kbd> QAYTARISH</div>
+      <div id="toast" class="toast" role="status"></div>
+    </section>
+
+    <section id="screen-modal" class="screen-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <button id="close-modal" class="close-button" aria-label="Yopish">×</button>
+        <div class="modal-heading"><span class="eyebrow"><i></i> ZIRHLI QALQON</span><h2 id="modal-title">TANKLAR OMBORI</h2><p id="modal-subtitle"></p></div>
+        <div id="modal-content" class="modal-content"></div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
